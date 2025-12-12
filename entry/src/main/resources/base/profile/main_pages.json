@@ -1,5 +1,8 @@
 {
   "src": [
-    "pages/MainPage"
+    "pages/MainPage",
+    "pages/CheckInAddPage",
+    "pages/CheckInListPage",
+    "pages/StatisticsPage"
   ]
 }

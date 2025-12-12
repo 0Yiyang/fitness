@@ -1,4 +1,12 @@
 // 简化版存储工具 - 只使用AppStorage
+
+interface UserProfile {
+  userName: string;
+  userHeight: string;
+  userWeight: string;
+  userAge: string;
+}
+
 export class StorageUtil {
   // 移除静态属性，因为我们现在只使用AppStorage
   // 不需要preferences相关的属性了
@@ -20,27 +28,18 @@ export class StorageUtil {
   }
 
   // 获取用户资料
-  static getUserProfile(): {
-    userName: string,
-    userHeight: string,
-    userWeight: string,
-    userAge: string
-  } {
-    return {
-      userName: AppStorage.get('userName') as string || '用户',
-      userHeight: AppStorage.get('userHeight') as string || '170',
-      userWeight: AppStorage.get('userWeight') as string || '65',
-      userAge: AppStorage.get('userAge') as string || '25'
+  static getUserProfile(): UserProfile {
+    const profile: UserProfile = {
+      userName: (AppStorage.get('userName') ?? '用户') as string,
+      userHeight: (AppStorage.get('userHeight') ?? '170') as string,
+      userWeight: (AppStorage.get('userWeight') ?? '65') as string,
+      userAge: (AppStorage.get('userAge') ?? '25') as string
     };
+    return profile;
   }
 
   // 设置用户资料
-  static setUserProfile(profile: {
-    userName: string,
-    userHeight: string,
-    userWeight: string,
-    userAge: string
-  }): void {
+  static setUserProfile(profile: UserProfile): void {
     AppStorage.setOrCreate('userName', profile.userName);
     AppStorage.setOrCreate('userHeight', profile.userHeight);
     AppStorage.setOrCreate('userWeight', profile.userWeight);

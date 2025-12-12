@@ -44,3 +44,10 @@ export class SharedPlan {
   likes: number = 0
   timestamp: number = Date.now()
 }
+// 定义打卡数据结构
+export interface CheckIn {
+  id: number; // 主键
+  sportType: string; // 运动类型（如跑步、健身）
+  duration: number; // 运动时长（分钟）
+  checkInTime: string; // 打卡时间（格式：YYYY-MM-DD HH:mm:ss）
+}

@@ -1,3 +1,5 @@
+import { router, promptAction } from '@kit.ArkUI'
+
 @Component
 export struct HomePage {
   @StorageLink('userName') userName: string = '用户'
@@ -171,15 +173,84 @@ export struct HomePage {
       .margin({ left: 20, right: 20, bottom: 20 })
       .shadow({ radius: 8, color: '#1A000000', offsetX: 0, offsetY: 2 })
 
-      // 快速开始按钮
-      Button('开始今日训练', { type: ButtonType.Capsule })
-        .width('80%')
-        .height(50)
-        .fontSize(18)
-        .fontWeight(FontWeight.Medium)
-        .backgroundColor('#007DFF')  // 硬编码 primary_color
-        .fontColor(Color.White)
-        .margin({ top: 10 })
+      // 功能入口区域
+      Column() {
+        Text('健身功能')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#333333')
+          .margin({ bottom: 15 })
+
+        Row() {
+          // 打卡入口
+          Column() {
+            Text('📝')
+              .fontSize(24)
+            Text('打卡')
+              .fontSize(14)
+              .fontColor('#333333')
+              .margin({ top: 5 })
+          }
+          .width('30%')
+          .height(80)
+          .backgroundColor('#FFFFFF')
+          .borderRadius(12)
+          .justifyContent(FlexAlign.Center)
+          .alignItems(HorizontalAlign.Center)
+          .onClick(() => {
+            router.pushUrl({ url: 'pages/CheckInAddPage' })
+          })
+
+          Blank()
+
+          // 统计入口
+          Column() {
+            Text('📊')
+              .fontSize(24)
+            Text('统计')
+              .fontSize(14)
+              .fontColor('#333333')
+              .margin({ top: 5 })
+          }
+          .width('30%')
+          .height(80)
+          .backgroundColor('#FFFFFF')
+          .borderRadius(12)
+          .justifyContent(FlexAlign.Center)
+          .alignItems(HorizontalAlign.Center)
+          .onClick(() => {
+            router.pushUrl({ url: 'pages/StatisticsPage' })
+          })
+
+          Blank()
+
+          // 计划入口
+          Column() {
+            Text('📋')
+              .fontSize(24)
+            Text('计划')
+              .fontSize(14)
+              .fontColor('#333333')
+              .margin({ top: 5 })
+          }
+          .width('30%')
+          .height(80)
+          .backgroundColor('#FFFFFF')
+          .borderRadius(12)
+          .justifyContent(FlexAlign.Center)
+          .alignItems(HorizontalAlign.Center)
+          .onClick(() => {
+            // TODO: 跳转到计划页面
+            promptAction.showToast({ message: '计划功能开发中' })
+          })
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.SpaceBetween)
+      }
+      .padding(20)
+      .backgroundColor('#F8F9FA')
+      .borderRadius(16)
+      .margin({ left: 20, right: 20, bottom: 20 })
 
       Blank()
     }

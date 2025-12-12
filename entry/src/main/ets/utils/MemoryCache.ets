@@ -1,4 +1,11 @@
-import { CheckIn } from '../model/UserProfile'
+import { CheckIn } from '../model/UserProfile';
+
+// 用于添加打卡记录的接口（不需要id）
+interface CheckInWithoutId {
+  sportType: string;
+  duration: number;
+  checkInTime?: string;
+}
 
 // 内存缓存工具类（用于预览器环境）
 export class MemoryCache {
@@ -6,7 +13,7 @@ export class MemoryCache {
   private static nextId: number = 1
 
   // 添加打卡记录到内存缓存
-  static addCheckIn(checkIn: Omit<CheckIn, 'id'>): CheckIn {
+  static addCheckIn(checkIn: CheckInWithoutId): CheckIn {
     const newCheckIn: CheckIn = {
       id: MemoryCache.nextId++,
       sportType: checkIn.sportType,
